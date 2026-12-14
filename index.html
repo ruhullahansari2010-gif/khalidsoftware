@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khalid Software</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Tahoma,Arial;
+background:radial-gradient(circle at top,#123c72,#030914 65%);
+color:white;
+}
+header{
+padding:22px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:#07172c;
+border-bottom:1px solid #168bff;
+}
+.logo{font-size:25px;font-weight:bold;color:#38baff}
+nav a{color:white;text-decoration:none;margin:8px}
+.hero{text-align:center;padding:65px 18px}
+.hero h1{
+font-size:38px;
+color:#48c7ff;
+text-shadow:0 0 20px #168bff;
+}
+.hero p{color:#c5d9ed;line-height:2}
+.btn{
+display:inline-block;
+padding:15px 25px;
+background:linear-gradient(135deg,#087bff,#00d5ff);
+color:white;
+text-decoration:none;
+border-radius:14px;
+box-shadow:0 8px 25px #087bff66;
+font-weight:bold;
+}
+.section{padding:25px 18px}
+.card{
+background:linear-gradient(145deg,#142d4c,#071326);
+border:1px solid #258cff66;
+border-radius:20px;
+padding:25px;
+margin:15px 0;
+box-shadow:0 12px 30px #0008;
+}
+.card h3{color:#48c7ff}
+footer{text-align:center;padding:30px;color:#91abc6}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">KS | Khalid Software</div>
+<nav><a href="#home">خانه</a><a href="#apps">برنامه‌ها</a></nav>
+</header>
+
+<section class="hero" id="home">
+<h1>به خالد سافت‌ویر خوش آمدید</h1>
+<p>مرکز دانلود برنامه‌ها، ابزارها و نرم‌افزارهای کاربردی</p>
+<a class="btn" href="#apps">مشاهده برنامه‌ها</a>
+</section>
+
+<section class="section" id="apps">
+<h2>برنامه‌های ما</h2>
+<div class="card">
+<h3>کتابخانه معارف</h3>
+<p>کتاب‌های درسی و منابع آموزشی اندروید</p>
+<button class="btn" onclick="downloadApp()">دانلود APK</button>
+</div>
+</section>
+
+<section class="section">
+<div class="card">
+<h3>عضویت در کانال یوتیوب</h3>
+<p>برای حمایت از ما به کانال یوتیوب سر بزنید.</p>
+<a class="btn" target="_blank"
+href="https://www.youtube.com/@a.kproduction8695">
+Subscribe در YouTube
+</a>
+<p>پس از مراجعه به کانال، برای ادامه دانلود کلیک کنید.</p>
+<button class="btn" onclick="continueDownload()">ادامه دانلود</button>
+</div>
+</section>
+
+<footer>
+Khalid Software © 2026
+<br>Build a Better Future
+</footer>
+
+<script>
+function downloadApp(){
+localStorage.removeItem("ks_subscribe");
+document.querySelector(".card:last-child").scrollIntoView({behavior:"smooth"});
+}
+function continueDownload(){
+if(confirm("آیا به کانال یوتیوب مراجعه و عضو شده‌اید؟")){
+localStorage.setItem("ks_subscribe","yes");
+alert("اکنون لینک دانلود را باید تنظیم کنیم.");
+}
+}
+</script>
+
+</body>
+</html>
